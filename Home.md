@@ -34,9 +34,6 @@ for my understanding , in short
 
 compare   
 
-
-↓ THIS TABLE NEED TO CHECK AGAIN (refer the Eureka lecture) ↓
-
 |Attribute|Eureka|Nacos|Consul|Zookeeper|
 |----|----|----|----|----|
 |CAP|AP|AP+CP|CP|CP|
@@ -49,8 +46,50 @@ compare
 |sync across registry|no|yes|yes|no|
 |SpringCloud Integration|yes|yes|yes|yes|
 
-#  Agent
+> ↑ THIS TABLE NEED TO CONFIRM ↑  
+(i just copy this from the video , not sure if it's correct)
+
+> About CAP: https://en.wikipedia.org/wiki/CAP_theorem  
+> ![cap](https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/CAP_Theorem_Venn_Diagram.png/220px-CAP_Theorem_Venn_Diagram.png)
+
+# Consul Architecture
+
+## Overview
+
+from the official website :
+
+![Consul Architecture](https://developer.hashicorp.com/_next/image?url=https%3A%2F%2Fcontent.hashicorp.com%2Fapi%2Fassets%3Fproduct%3Dconsul%26version%3Drefs%252Fheads%252Frelease%252F1.16.x%26asset%3Dwebsite%252Fpublic%252Fimg%252Fconsul-arch%252Fconsul-arch-overview-control-plane.svg%26width%3D960%26height%3D540&w=1080&q=75)
+
+Components or Concepts of the Consul Architecture
+- Data center :  
+  - the actual physical infra 
+- cluster
+- Agent
+- LAN gossip pool
+
+
+##  Agent 
 
 official doc ↓  
 https://developer.hashicorp.com/consul/docs/agent
+
+so in short , Agent is a ```Consul``` daemons that implement Consul control plane functionality.
+
+Agent can be run in 3 modes
+- server mode
+- client mode
+- dev mode ※
+
+### dev mode
+
+※ dev mode is kind of special , let's talk about it first
+
+Dev is more like a demo mode , mainly used for development and testing , or learning purpose  
+Highly not recommended for production use
+
+Basically , it's a single node cluster , have all the features of a server node , with some additional features
+
+
+
+
 
